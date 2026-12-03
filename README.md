@@ -32,14 +32,15 @@ npm install
 cp .env.example .env.local   # y completa VITE_TM_MODEL_URL (opcional)
 ```
 
-En una terminal levanta la API y en otra la página:
+Un solo comando levanta la página y la API:
 
 ```bash
-npm run api   # API Express en http://localhost:3001
-npm run dev   # página en http://localhost:5173 (Vite redirige /api a la API)
+npm run dev   # página en http://localhost:5173 y API en http://localhost:5173/api/salud
 ```
 
-Si solo corres `npm run dev`, la página también funciona: cuando `/api/datos` no responde, lee la copia `public/datos.json`.
+Si cambias algo en `api/`, reinicia el servidor. `npm run api` sigue disponible para probar solo la API en http://localhost:3001.
+
+Si la API no responde, la página lee la copia `public/datos.json`.
 
 Para revisar la versión final: `npm run build` y luego `npm run preview`.
 

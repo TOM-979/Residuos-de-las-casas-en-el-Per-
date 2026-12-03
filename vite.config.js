@@ -1,18 +1,15 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+// En local, la API Express corre dentro del mismo servidor de Vite ("npm run dev" y "npm run preview"),
+// así que no hace falta una segunda terminal. Los cambios en api/ requieren reiniciar el servidor.
+async function montarApi(servidor) {
+  const { default: api } = await import('./api/index.js')
+  servidor.middlewares.use(api)
+}
+
 export default defineConfig({
-  plugins: [react()],
-  server: {
-    // En local, /api va al servidor Express ("npm run api", puerto 3001).
-    // Si no está corriendo, la página usa /datos.json como respaldo.
-    proxy: {
-      '/api': {
-        target: 'http://localhost:3001',
-        changeOrigin: true,
-      },
-    },
-  },
+  plugins: [react(), { name: 'api-local', configureServer: montarApi, configurePreviewServer: montarApi }],
   build: {
     rollupOptions: {
       output: {

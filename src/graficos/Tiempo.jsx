@@ -5,8 +5,8 @@ import {
 } from 'recharts'
 import { useEstado } from '../estado.js'
 import { sumarPor } from '../lib/datos.js'
-import { MATERIALES, PALETA, REGIONES, cantidad, fmt, pct, signo, unidad } from '../lib/formato.js'
-import { CURSOR_BARRA, EJE, LINEA_EJE, REJILLA, Tarjeta, Tip, Vacio, escala } from './comun.jsx'
+import { MATERIALES, REGIONES, cantidad, fmt, pct, signo, unidad } from '../lib/formato.js'
+import { EJE, LINEA_EJE, REJILLA, Tarjeta, Tip, Vacio, escala } from './comun.jsx'
 
 /* Gráfico 1: líneas, total por año */
 export function Grafico1() {
@@ -59,30 +59,30 @@ export function Grafico1() {
             label={{ value: u.eje, angle: -90, position: 'insideLeft', style: { ...EJE, textAnchor: 'middle' }, offset: 6 }}
           />
           <Tooltip
-            cursor={{ stroke: PALETA.textoSuave, strokeDasharray: '4 4' }}
+            cursor={{ stroke: '#0f766e', strokeDasharray: '4 4' }}
             content={({ active, payload }) => {
               if (!active || !payload?.length) return null
               const d = payload[0].payload
               return (
                 <Tip
                   titulo={String(d.anio)}
-                  filas={[{ etiqueta: 'Generación', valor: cantidad(d.t, u), color: PALETA.rojo }]}
+                  filas={[{ etiqueta: 'Generación', valor: cantidad(d.t, u), color: '#0f766e' }]}
                   pie={d.cambio === null ? 'Primer año de la serie' : `${signo(d.cambio)} frente a ${d.anio - 1}`}
                 />
               )
             }}
           />
-          <ReferenceLine x={anio} stroke={PALETA.textoSuave} strokeDasharray="4 4" />
+          <ReferenceLine x={anio} stroke="#0f766e" strokeDasharray="4 4" />
           <Line
-            dataKey="v" type="linear" stroke={PALETA.rojo} strokeWidth={3} isAnimationActive={!reducido}
+            dataKey="v" type="linear" stroke="#0f766e" strokeWidth={3} isAnimationActive={!reducido}
             animationDuration={700}
             dot={(p) => (
               <circle
                 key={p.index} cx={p.cx} cy={p.cy} r={p.payload.anio === anio ? 7 : 4}
-                fill={p.payload.anio === anio ? PALETA.negro : PALETA.rojo} stroke={PALETA.superficie} strokeWidth={2}
+                fill={p.payload.anio === anio ? '#4ade80' : '#0f766e'} stroke="#fff" strokeWidth={2}
               />
             )}
-            activeDot={{ r: 7, fill: PALETA.rojo, stroke: PALETA.superficie, strokeWidth: 2 }}
+            activeDot={{ r: 7, fill: '#0f766e', stroke: '#fff', strokeWidth: 2 }}
           >
             <LabelList
               dataKey="v" position="top" offset={10} style={{ ...EJE, fontWeight: 600 }}
@@ -158,7 +158,7 @@ export function Grafico2() {
             label={{ value: u.eje, angle: -90, position: 'insideLeft', style: { ...EJE, textAnchor: 'middle' }, offset: 6 }}
           />
           <Tooltip
-            cursor={{ stroke: PALETA.textoSuave, strokeDasharray: '4 4' }}
+            cursor={{ stroke: '#0f766e', strokeDasharray: '4 4' }}
             content={({ active, payload, label }) => {
               if (!active || !payload?.length) return null
               return (
@@ -172,13 +172,13 @@ export function Grafico2() {
               )
             }}
           />
-          <ReferenceLine x={anio} stroke={PALETA.textoSuave} strokeDasharray="4 4" />
+          <ReferenceLine x={anio} stroke="#0f766e" strokeDasharray="4 4" />
           {REGIONES.map((r) => (
             <Line
               key={r.id} dataKey={r.id} stroke={r.color} strokeWidth={3} type="linear"
               strokeOpacity={opacidad(r.id)} isAnimationActive={!reducido} animationDuration={700}
-              dot={{ r: 3.5, fill: r.color, stroke: PALETA.superficie, strokeWidth: 1.5, fillOpacity: opacidad(r.id) }}
-              activeDot={{ r: 6, stroke: PALETA.superficie, strokeWidth: 2 }}
+              dot={{ r: 3.5, fill: r.color, stroke: '#fff', strokeWidth: 1.5, fillOpacity: opacidad(r.id) }}
+              activeDot={{ r: 6, stroke: '#fff', strokeWidth: 2 }}
             />
           ))}
         </LineChart>
@@ -256,7 +256,7 @@ export function Grafico7() {
             tickFormatter={(v) => fmt(v, u.dec === 2 ? 0 : u.dec)}
           />
           <Tooltip
-            cursor={CURSOR_BARRA}
+            cursor={{ fill: 'rgba(15,118,110,0.08)' }}
             content={({ active, payload }) => {
               if (!active || !payload?.length) return null
               const d = payload[0].payload

@@ -2,7 +2,7 @@ import { PROBLEMA } from '../data.js'
 
 export default function Problema() {
   return (
-    <section className="problema" id="problema" aria-labelledby="problema-t" style={{ '--acento': 'var(--negro)' }}>
+    <section className="problema" id="problema" aria-labelledby="problema-t">
       <div className="problema__interior">
         <div className="encabezado">
           <h2 id="problema-t">El problema</h2>

@@ -55,7 +55,6 @@ export const CIFRAS = [
 export const CAPITULOS = [
   {
     id: 'crecimiento',
-    acento: 'rojo',
     nombre: 'Crecimiento',
     pregunta: '¿Cuánto creció la basura?',
     intro:
@@ -64,7 +63,6 @@ export const CAPITULOS = [
   },
   {
     id: 'materiales',
-    acento: 'verde',
     nombre: 'Materiales',
     pregunta: '¿De qué está hecha?',
     intro:
@@ -73,7 +71,6 @@ export const CAPITULOS = [
   },
   {
     id: 'territorio',
-    acento: 'marron',
     nombre: 'Territorio',
     pregunta: '¿Dónde se genera?',
     intro:
@@ -82,7 +79,6 @@ export const CAPITULOS = [
   },
   {
     id: 'habitante',
-    acento: 'negro',
     nombre: 'Por habitante',
     pregunta: '¿Cuánto bota cada persona?',
     intro:
@@ -91,16 +87,16 @@ export const CAPITULOS = [
   },
 ]
 
-// Gráficos originales de la Fase 1 (Matplotlib), copiados en public/colab/.
-// Menú y secciones: cada una con su color de acento (variables de styles.css).
+// Menú y secciones.
 export const SECCIONES = [
-  { id: 'inicio', nombre: 'Inicio', acento: 'negro', enMenu: false },
-  { id: 'problema', nombre: 'El problema', acento: 'negro' },
-  ...CAPITULOS.map((c) => ({ id: c.id, nombre: c.nombre, acento: c.acento })),
-  { id: 'clasificador', nombre: 'Clasificador', acento: 'verde' },
-  { id: 'conclusion', nombre: 'Conclusión', acento: 'verde' },
+  { id: 'inicio', nombre: 'Inicio', enMenu: false },
+  { id: 'problema', nombre: 'El problema' },
+  ...CAPITULOS.map((c) => ({ id: c.id, nombre: c.nombre })),
+  { id: 'clasificador', nombre: 'Clasificador' },
+  { id: 'conclusion', nombre: 'Conclusión' },
 ]
 
+// Gráficos originales de la Fase 1 (Matplotlib), copiados en public/colab/.
 export const ORIGINALES = {
   1: { archivo: '01_lineas_total_anual.png', ancho: 2180, alto: 1080, titulo: 'La basura de las casas subió 30 % entre 2014 y 2024', texto: 'Pasó de 4.83 a 6.30 millones de toneladas al año. Es el punto de partida del problema: cada vez hay más residuos que manejar.' },
   2: { archivo: '02_lineas_region.png', ancho: 2180, alto: 1080, titulo: 'La costa genera mucho más y es la que más toneladas sumó', texto: 'En 2024 la costa generó 4.48 millones de toneladas, la sierra 1.20 y la selva 0.61.' },

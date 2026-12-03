@@ -11,22 +11,22 @@ const URL_MODELO = (() => {
 // Las 4 clases del modelo, con su color y en qué tacho va (colores de la NTP 900.058-2019).
 const CLASES = [
   {
-    id: 'plastico', nombre: 'Plástico', color: 'var(--rojo)', claves: ['plast'],
+    id: 'plastico', nombre: 'Plástico', color: '#2563eb', claves: ['plast'],
     tacho: 'Tacho verde de aprovechables',
     consejo: 'Si en tu zona separan por material, va al tacho blanco. Enjuágalo, sécalo y aplástalo para que ocupe menos.',
   },
   {
-    id: 'carton', nombre: 'Cartón', color: 'var(--marron)', claves: ['cart', 'cardboard', 'papel', 'paper'],
+    id: 'carton', nombre: 'Cartón', color: '#92400e', claves: ['cart', 'cardboard', 'papel', 'paper'],
     tacho: 'Tacho verde de aprovechables',
     consejo: 'Si separan por material, va al tacho azul de papel y cartón. Debe estar seco y sin grasa; dóblalo antes.',
   },
   {
-    id: 'vidrio', nombre: 'Vidrio', color: 'var(--negro)', claves: ['vidr', 'glass'],
+    id: 'vidrio', nombre: 'Vidrio', color: '#0d9488', claves: ['vidr', 'glass'],
     tacho: 'Tacho verde de aprovechables',
     consejo: 'Si separan por material, va al tacho plomo. Quítale la tapa y, si está roto, envuélvelo en papel.',
   },
   {
-    id: 'organico', nombre: 'Orgánico', color: 'var(--verde)', claves: ['org', 'comida', 'food'],
+    id: 'organico', nombre: 'Orgánico', color: '#15803d', claves: ['org', 'comida', 'food'],
     tacho: 'Tacho marrón de orgánicos',
     consejo: 'Restos de comida, cáscaras y hojas. Sirven para hacer compost; no los mezcles con bolsas ni envases.',
   },
@@ -207,7 +207,7 @@ export default function Clasificador() {
         })
         const extra = resultados
           .filter((x) => !claseDe(x.className))
-          .map((x) => ({ id: x.className, nombre: x.className, color: 'var(--otros)', p: x.probability, encontrada: true }))
+          .map((x) => ({ id: x.className, nombre: x.className, color: '#94a3b8', p: x.probability, encontrada: true }))
         return [...conocidas.filter((c) => c.encontrada), ...extra]
       })()
     : null
@@ -216,7 +216,6 @@ export default function Clasificador() {
   return (
     <section
       className="clasificador" id="clasificador" aria-labelledby="clasificador-t" ref={seccion}
-      style={{ '--acento': 'var(--verde)' }}
     >
       <div className="clasificador__interior">
         <div className="encabezado">

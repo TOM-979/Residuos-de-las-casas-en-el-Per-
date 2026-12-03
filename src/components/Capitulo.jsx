@@ -10,10 +10,7 @@ const GRAFICOS = {
 
 export default function Capitulo({ capitulo }) {
   return (
-    <section
-      className="capitulo" id={capitulo.id} aria-labelledby={`${capitulo.id}-t`}
-      style={{ '--acento': `var(--${capitulo.acento})` }}
-    >
+    <section className="capitulo" id={capitulo.id} aria-labelledby={`${capitulo.id}-t`}>
       <div className="capitulo__interior">
         <div className="encabezado">
           <h2 id={`${capitulo.id}-t`}>{capitulo.pregunta}</h2>

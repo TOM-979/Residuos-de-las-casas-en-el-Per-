@@ -1,5 +1,4 @@
-import { CIFRAS, MARCA, SERIE } from '../data.js'
-import { Logo } from './Barra.jsx'
+import { CIFRAS, SERIE } from '../data.js'
 
 const ANCHO = 560
 const ALTO = 220
@@ -37,28 +36,23 @@ function Linea() {
 
 export default function Portada() {
   return (
-    <section className="portada" id="inicio" aria-labelledby="titulo" style={{ '--acento': 'var(--negro)' }}>
+    <section className="portada" id="inicio" aria-labelledby="titulo">
       <div className="portada__interior">
         <div className="portada__texto">
-          <p className="portada__marca">
-            <Logo className="portada__logo" />
-            Proyecto de clasificación de residuos
-          </p>
-          <h1 id="titulo">{MARCA.nombre}</h1>
-          <p className="portada__subtitulo">{MARCA.periodo}</p>
+          <h1 id="titulo">Residuos de las casas en el Perú</h1>
           <p className="portada__bajada">
             La basura doméstica creció 30 % en diez años. Estos 10 gráficos muestran cuánta se genera, de
             qué está hecha y dónde se concentra, para justificar un clasificador de residuos en una ciudad
             inteligente.
           </p>
           <div className="portada__acciones">
-            <a className="boton boton--oscuro" href="#crecimiento">
+            <a className="boton boton--verde" href="#crecimiento">
               Ver los gráficos
             </a>
-            <a className="boton boton--verde" href="#clasificador">
+            <a className="boton boton--claro" href="#clasificador">
               Probar el clasificador
             </a>
-            <a className="boton boton--borde" href="#problema">
+            <a className="boton boton--claro" href="#problema">
               Entender el problema
             </a>
           </div>
