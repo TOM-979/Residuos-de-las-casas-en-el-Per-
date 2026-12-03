@@ -4,6 +4,14 @@
 export const COLAB_URL =
   'https://colab.research.google.com/drive/1Bx963Aadpdf9OmlEpyicMVYGOGnf2fGW?usp=sharing'
 
+export const REPO_URL = 'https://github.com/TOM-979/Residuos-de-las-casas-en-el-Per-'
+
+export const MARCA = {
+  nombre: 'Residuos de las casas en el Perú',
+  corto: 'Residuos en el Perú',
+  periodo: '2014 a 2024',
+}
+
 export const FUENTES = [
   {
     nombre: 'Generación de residuos por distrito, 2014 a 2024',
@@ -16,10 +24,10 @@ export const FUENTES = [
 ]
 
 export const INTEGRANTES = [
-  'Jeampier Llamocca Agüero',
+  'Jaenpier Llamocca Aguero',
   'Mayra Mallqui',
-  'Lia Malpartida',
   'Thair Bazan',
+  'Lia Malpartida',
 ]
 
 // Millones de toneladas por año (gráfico 1)
@@ -47,6 +55,7 @@ export const CIFRAS = [
 export const CAPITULOS = [
   {
     id: 'crecimiento',
+    acento: 'rojo',
     nombre: 'Crecimiento',
     pregunta: '¿Cuánto creció la basura?',
     intro:
@@ -55,6 +64,7 @@ export const CAPITULOS = [
   },
   {
     id: 'materiales',
+    acento: 'verde',
     nombre: 'Materiales',
     pregunta: '¿De qué está hecha?',
     intro:
@@ -63,6 +73,7 @@ export const CAPITULOS = [
   },
   {
     id: 'territorio',
+    acento: 'marron',
     nombre: 'Territorio',
     pregunta: '¿Dónde se genera?',
     intro:
@@ -71,6 +82,7 @@ export const CAPITULOS = [
   },
   {
     id: 'habitante',
+    acento: 'negro',
     nombre: 'Por habitante',
     pregunta: '¿Cuánto bota cada persona?',
     intro:
@@ -80,6 +92,15 @@ export const CAPITULOS = [
 ]
 
 // Gráficos originales de la Fase 1 (Matplotlib), copiados en public/colab/.
+// Menú y secciones: cada una con su color de acento (variables de styles.css).
+export const SECCIONES = [
+  { id: 'inicio', nombre: 'Inicio', acento: 'negro', enMenu: false },
+  { id: 'problema', nombre: 'El problema', acento: 'negro' },
+  ...CAPITULOS.map((c) => ({ id: c.id, nombre: c.nombre, acento: c.acento })),
+  { id: 'clasificador', nombre: 'Clasificador', acento: 'verde' },
+  { id: 'conclusion', nombre: 'Conclusión', acento: 'verde' },
+]
+
 export const ORIGINALES = {
   1: { archivo: '01_lineas_total_anual.png', ancho: 2180, alto: 1080, titulo: 'La basura de las casas subió 30 % entre 2014 y 2024', texto: 'Pasó de 4.83 a 6.30 millones de toneladas al año. Es el punto de partida del problema: cada vez hay más residuos que manejar.' },
   2: { archivo: '02_lineas_region.png', ancho: 2180, alto: 1080, titulo: 'La costa genera mucho más y es la que más toneladas sumó', texto: 'En 2024 la costa generó 4.48 millones de toneladas, la sierra 1.20 y la selva 0.61.' },

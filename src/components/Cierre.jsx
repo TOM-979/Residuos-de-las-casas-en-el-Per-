@@ -2,7 +2,7 @@ import { COLAB_URL, FUENTES } from '../data.js'
 
 export default function Cierre() {
   return (
-    <section className="cierre" id="conclusion" aria-labelledby="conclusion-t">
+    <section className="cierre" id="conclusion" aria-labelledby="conclusion-t" style={{ '--acento': 'var(--verde)' }}>
       <div className="cierre__interior">
         <div className="cierre__principal">
           <h2 id="conclusion-t">Por qué tiene sentido un clasificador</h2>
