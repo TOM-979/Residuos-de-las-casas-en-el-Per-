@@ -12,7 +12,8 @@ import Cierre from './components/Cierre.jsx'
 import Pie from './components/Pie.jsx'
 import BotonArriba from './components/BotonArriba.jsx'
 import Clasificador from './components/Clasificador.jsx'
-import Acciones from './components/Acciones.jsx'
+import Dock from './components/Dock.jsx'
+import NavLateral from './components/NavLateral.jsx'
 import { iniciarEfectos, ocultarPrecarga } from './efectos.js'
 
 const reducido =
@@ -138,7 +139,8 @@ export default function App() {
             {CAPITULOS.map((c) => (
               <Capitulo key={c.id} capitulo={c} />
             ))}
-            <Acciones />
+            <Dock />
+            <NavLateral />
           </>
         )}
         <Clasificador />

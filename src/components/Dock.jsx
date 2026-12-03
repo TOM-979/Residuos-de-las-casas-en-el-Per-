@@ -36,8 +36,8 @@ function crearCsv({ datos, vista, anio }) {
 }
 
 // Acciones útiles de la página: compartir con los filtros actuales, descargar los datos e imprimir.
-// Son botones flotantes a la derecha, encima del botón para volver arriba; aparecen al bajar.
-export default function Acciones() {
+// Es una barra flotante que aparece al bajar.
+export default function Dock() {
   const { datos, vista, anio, region, dep } = useEstado()
   const [mensaje, setMensaje] = useState('')
   const temporizador = useRef(0)
