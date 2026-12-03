@@ -272,7 +272,7 @@ export function iniciarEfectos() {
   if (fino && !sinMov) limpiezas.push(iniciarCursor())
 
   /* 7. Partículas interactivas en la portada (huyen del cursor; un clic las dispersa) */
-  if (!sinMov) {
+  if (!sinMov && fino && 'IntersectionObserver' in window && 'ResizeObserver' in window) {
     const portada = document.querySelector('.portada')
     if (portada) limpiezas.push(iniciarParticulas(portada))
   }
