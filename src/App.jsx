@@ -11,8 +11,8 @@ import Problema from './components/Problema.jsx'
 import Cierre from './components/Cierre.jsx'
 import Pie from './components/Pie.jsx'
 import BotonArriba from './components/BotonArriba.jsx'
-import Dock from './components/Dock.jsx'
-import NavLateral from './components/NavLateral.jsx'
+import Clasificador from './components/Clasificador.jsx'
+import Acciones from './components/Acciones.jsx'
 import { iniciarEfectos, ocultarPrecarga } from './efectos.js'
 
 const reducido =
@@ -113,7 +113,7 @@ export default function App() {
   )
 
   return (
-    <>
+    <Estado.Provider value={valor}>
       <a className="salto" href="#contenido">
         Saltar al contenido
       </a>
@@ -132,20 +132,20 @@ export default function App() {
           </p>
         )}
         {datos && (
-          <Estado.Provider value={valor}>
+          <>
             <Filtros />
             <Indicadores />
             {CAPITULOS.map((c) => (
               <Capitulo key={c.id} capitulo={c} />
             ))}
-            <Dock />
-            <NavLateral />
-          </Estado.Provider>
+            <Acciones />
+          </>
         )}
+        <Clasificador />
         <Cierre />
       </main>
       <Pie />
       <BotonArriba />
-    </>
+    </Estado.Provider>
   )
 }

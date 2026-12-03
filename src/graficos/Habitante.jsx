@@ -4,8 +4,8 @@ import {
   Tooltip, XAxis, YAxis, ZAxis,
 } from 'recharts'
 import { useEstado } from '../estado.js'
-import { COLOR_REGION, REGIONES, cantidad, fmt, pct, unidad } from '../lib/formato.js'
-import { EJE, LINEA_EJE, REJILLA, Tarjeta, Tip, Vacio, escala } from './comun.jsx'
+import { COLOR_REGION, PALETA, REGIONES, cantidad, fmt, pct, unidad } from '../lib/formato.js'
+import { CURSOR_BARRA, EJE, EJE_FUERTE, LINEA_EJE, REJILLA, Tarjeta, Tip, Vacio, escala } from './comun.jsx'
 
 const kgDia = (t, p) => (p ? (t * 1000) / (p * 365) : 0)
 const articulo = (r) => (r === 'Costa' ? 'la costa' : r === 'Sierra' ? 'la sierra' : 'la selva')
@@ -60,14 +60,14 @@ export function Grafico8() {
       <ResponsiveContainer width="100%" height={320}>
         <BarChart data={filas} margin={{ top: 28, right: 12, left: 4, bottom: 4 }} barCategoryGap="28%">
           <CartesianGrid vertical={false} stroke={REJILLA} />
-          <XAxis dataKey="nombre" tick={{ ...EJE, fill: '#0f2a33' }} tickLine={false} axisLine={LINEA_EJE} />
+          <XAxis dataKey="nombre" tick={EJE_FUERTE} tickLine={false} axisLine={LINEA_EJE} />
           <YAxis
             tick={EJE} tickLine={false} axisLine={false} width={48} domain={eje8.domain} ticks={eje8.ticks}
             tickFormatter={(v) => fmt(v, 2)}
             label={{ value: 'Kilogramos', angle: -90, position: 'insideLeft', style: { ...EJE, textAnchor: 'middle' }, offset: 6 }}
           />
           <Tooltip
-            cursor={{ fill: 'rgba(15,118,110,0.08)' }}
+            cursor={CURSOR_BARRA}
             content={({ active, payload }) => {
               if (!active || !payload?.length) return null
               const d = payload[0].payload
@@ -84,7 +84,7 @@ export function Grafico8() {
               )
             }}
           />
-          <ReferenceLine y={promedio} stroke="#0f2a33" strokeDasharray="5 4" />
+          <ReferenceLine y={promedio} stroke={PALETA.texto} strokeDasharray="5 4" />
           <Bar
             dataKey="v" radius={[6, 6, 0, 0]} isAnimationActive={!reducido} animationDuration={500}
             onClick={(_, i) => setRegion(region === filas[i].nombre ? null : filas[i].nombre)}
@@ -195,7 +195,7 @@ export function Grafico9() {
           />
           <ZAxis range={[34, 34]} />
           <Tooltip
-            cursor={{ strokeDasharray: '3 3', stroke: '#0f766e' }}
+            cursor={{ strokeDasharray: '3 3', stroke: PALETA.textoSuave }}
             content={({ active, payload }) => {
               if (!active || !payload?.length) return null
               const d = payload[0].payload
@@ -278,22 +278,22 @@ export function Grafico10() {
           <YAxis tick={EJE} tickLine={false} axisLine={false} width={44} allowDecimals={false} domain={eje10.domain} ticks={eje10.ticks}
             label={{ value: 'Distritos', angle: -90, position: 'insideLeft', style: { ...EJE, textAnchor: 'middle' }, offset: 6 }} />
           <Tooltip
-            cursor={{ fill: 'rgba(15,118,110,0.08)' }}
+            cursor={CURSOR_BARRA}
             content={({ active, payload }) => {
               if (!active || !payload?.length) return null
               const d = payload[0].payload
               return (
                 <Tip
                   titulo={`${d.nombre} kg`}
-                  filas={[{ etiqueta: 'Distritos', valor: fmt(d.c), color: '#0f766e' }, { etiqueta: 'Parte del total', valor: pct((d.c / n) * 100) }]}
+                  filas={[{ etiqueta: 'Distritos', valor: fmt(d.c), color: PALETA.negro }, { etiqueta: 'Parte del total', valor: pct((d.c / n) * 100) }]}
                 />
               )
             }}
           />
-          {nombreMediana && <ReferenceLine x={nombreMediana} stroke="#dc2626" strokeDasharray="5 4" />}
+          {nombreMediana && <ReferenceLine x={nombreMediana} stroke={PALETA.rojo} strokeDasharray="5 4" />}
           <Bar dataKey="c" radius={[4, 4, 0, 0]} isAnimationActive={!reducido} animationDuration={500}>
             {filas.map((f) => (
-              <Cell key={f.nombre} fill="#0f766e" fillOpacity={f === mayor ? 1 : 0.6} />
+              <Cell key={f.nombre} fill={PALETA.negro} fillOpacity={f === mayor ? 1 : 0.6} />
             ))}
             <LabelList dataKey="c" position="top" style={{ ...EJE, fontSize: 11, fontWeight: 600 }} formatter={(v) => (v ? fmt(v) : '')} />
           </Bar>

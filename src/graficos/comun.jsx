@@ -3,10 +3,13 @@ import Original from '../components/Original.jsx'
 import { ORIGINALES } from '../data.js'
 import { useEstado } from '../estado.js'
 import { describirFiltro } from '../lib/datos.js'
+import { PALETA } from '../lib/formato.js'
 
-export const EJE = { fill: '#44595f', fontSize: 12 }
-export const LINEA_EJE = { stroke: '#cfdbd8' }
-export const REJILLA = '#e3ebe8'
+export const EJE = { fill: PALETA.textoSuave, fontSize: 12 }
+export const EJE_FUERTE = { ...EJE, fill: PALETA.texto }
+export const LINEA_EJE = { stroke: PALETA.otros }
+export const REJILLA = PALETA.borde
+export const CURSOR_BARRA = { fill: 'rgba(31, 26, 20, 0.06)' }
 
 // Escala vertical u horizontal con marcas redondas y algo de espacio arriba para las etiquetas.
 export function escala(max, maxIntervalos = 5) {

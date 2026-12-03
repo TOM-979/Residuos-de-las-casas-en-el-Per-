@@ -1,8 +1,20 @@
-// Carga datos.json (generado con tools/preparar_datos.py) y arma las filas para filtrar.
-export async function cargarDatos() {
+// Pide los datos a la API (Express, /api/datos). Si la API no responde, usa la copia estática /datos.json.
+async function leerCrudo() {
+  try {
+    const res = await fetch('/api/datos', { headers: { Accept: 'application/json' } })
+    const tipo = res.headers.get('content-type') || ''
+    if (res.ok && tipo.includes('application/json')) return await res.json()
+  } catch {
+    // Sin API (por ejemplo, "npm run dev" sin el servidor local): se pasa al respaldo.
+  }
   const res = await fetch(`${import.meta.env.BASE_URL}datos.json`)
   if (!res.ok) throw new Error(`No se pudo leer datos.json (${res.status})`)
-  const crudo = await res.json()
+  return res.json()
+}
+
+// Carga los datos (generados con tools/preparar_datos.py) y arma las filas para filtrar.
+export async function cargarDatos() {
+  const crudo = await leerCrudo()
 
   const dist = crudo.dist.map(([u, nombre, prov, dep, reg]) => ({ u, nombre, prov, dep, reg }))
 
