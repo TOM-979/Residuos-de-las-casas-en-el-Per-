@@ -16,17 +16,31 @@ export function unidad(max) {
 export const cantidad = (t, u) => `${fmt(t / u.div, u.dec)} ${u.largo}`
 export const numero = (t, u) => fmt(t / u.div, u.dec)
 
+// Paleta del sitio (igual que las variables de :root en styles.css).
+export const PALETA = {
+  fondo: '#F5EFE3',
+  superficie: '#FBF8F1',
+  borde: '#E2D8C6',
+  texto: '#1F1A14',
+  textoSuave: '#4A4036',
+  verde: '#2E6B3F',
+  rojo: '#A63A2B',
+  marron: '#7A4E2D',
+  negro: '#1C1C1C',
+  otros: '#B8AC98',
+}
+
 export const REGIONES = [
-  { id: 'Costa', color: '#0284c7' },
-  { id: 'Sierra', color: '#b45309' },
-  { id: 'Selva', color: '#15803d' },
+  { id: 'Costa', color: PALETA.rojo },
+  { id: 'Sierra', color: PALETA.marron },
+  { id: 'Selva', color: PALETA.verde },
 ]
 export const COLOR_REGION = Object.fromEntries(REGIONES.map((r) => [r.id, r.color]))
 
 export const MATERIALES = [
-  { id: 'org', nombre: 'Orgánico', color: '#16a34a' },
-  { id: 'pla', nombre: 'Plástico', color: '#2563eb' },
-  { id: 'car', nombre: 'Cartón', color: '#92400e' },
-  { id: 'vid', nombre: 'Vidrio', color: '#0d9488' },
-  { id: 'otr', nombre: 'Otros', color: '#94a3b8' },
+  { id: 'org', nombre: 'Orgánico', color: PALETA.verde },
+  { id: 'pla', nombre: 'Plástico', color: PALETA.rojo },
+  { id: 'car', nombre: 'Cartón', color: PALETA.marron },
+  { id: 'vid', nombre: 'Vidrio', color: PALETA.negro },
+  { id: 'otr', nombre: 'Otros', color: PALETA.otros },
 ]

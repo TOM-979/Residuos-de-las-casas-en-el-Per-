@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useEstado } from '../estado.js'
 import { describirFiltro } from '../lib/datos.js'
+import { Icono } from './Iconos.jsx'
 
 const celda = (v) => {
   const t = String(v ?? '')
@@ -34,18 +35,14 @@ function crearCsv({ datos, vista, anio }) {
   return '\ufeff' + [cabecera, ...filas].map((r) => r.map(celda).join(',')).join('\r\n')
 }
 
-const Icono = ({ children }) => (
-  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    {children}
-  </svg>
-)
-
 // Acciones útiles de la página: compartir con los filtros actuales, descargar los datos e imprimir.
-export default function Dock() {
+// Son botones flotantes a la derecha, encima del botón para volver arriba; aparecen al bajar.
+export default function Acciones() {
   const { datos, vista, anio, region, dep } = useEstado()
-  const [visible, setVisible] = useState(false)
   const [mensaje, setMensaje] = useState('')
   const temporizador = useRef(0)
+
+  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
     let cuadro = 0
@@ -140,7 +137,7 @@ export default function Dock() {
             <path d="m8.6 13.5 6.8 4m0-11-6.8 4" />
           </Icono>
         </button>
-        <button type="button" className="dock__boton" data-etiqueta="Descargar CSV" aria-label="Descargar los datos filtrados en CSV" onClick={descargar} tabIndex={tab}>
+        <button type="button" className="dock__boton" data-etiqueta="Descargar CSV" aria-label={`Descargar los datos filtrados en CSV (${describirFiltro({ anio, region, dep })})`} onClick={descargar} tabIndex={tab}>
           <Icono>
             <path d="M12 3v12m-5-5 5 5 5-5M5 20h14" />
           </Icono>

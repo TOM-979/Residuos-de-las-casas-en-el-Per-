@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useEstado } from '../estado.js'
-import { COLOR_REGION, cantidad, fmt, pct, unidad } from '../lib/formato.js'
-import { EJE, LINEA_EJE, REJILLA, Tarjeta, Tip, Vacio, escala } from './comun.jsx'
+import { COLOR_REGION, PALETA, cantidad, fmt, pct, unidad } from '../lib/formato.js'
+import { CURSOR_BARRA, EJE, EJE_FUERTE, LINEA_EJE, REJILLA, Tarjeta, Tip, Vacio, escala } from './comun.jsx'
 
 // En los rankings se usan miles de toneladas (como en el Colab) cuando los valores son grandes.
 const unidadRanking = (max) => (max >= 1e4 ? { div: 1e3, dec: 0, largo: 'miles de toneladas', eje: 'Miles de toneladas' } : unidad(max))
@@ -59,16 +59,16 @@ export function Grafico5() {
             tickFormatter={(v) => fmt(v, 0)}
             label={{ value: u.eje, position: 'insideBottom', offset: -14, style: { ...EJE, textAnchor: 'middle' } }}
           />
-          <YAxis type="category" dataKey="nombre" tick={{ ...EJE, fill: '#0f2a33' }} tickLine={false} axisLine={false} width={104} interval={0} />
+          <YAxis type="category" dataKey="nombre" tick={EJE_FUERTE} tickLine={false} axisLine={false} width={104} interval={0} />
           <Tooltip
-            cursor={{ fill: 'rgba(15,118,110,0.08)' }}
+            cursor={CURSOR_BARRA}
             content={({ active, payload }) => {
               if (!active || !payload?.length) return null
               const d = payload[0].payload
               return (
                 <Tip
                   titulo={d.nombre}
-                  filas={[{ etiqueta: 'Generación', valor: cantidad(d.t, u), color: '#0f766e' }, { etiqueta: 'Parte del total', valor: pct(d.parte) }]}
+                  filas={[{ etiqueta: 'Generación', valor: cantidad(d.t, u), color: PALETA.marron }, { etiqueta: 'Parte del total', valor: pct(d.parte) }]}
                   pie={d.nombre === dep ? 'Clic para quitar el filtro' : 'Clic para filtrar por este departamento'}
                 />
               )
@@ -80,7 +80,7 @@ export function Grafico5() {
           >
             {filas.map((f, i) => (
               <Cell
-                key={f.nombre} cursor="pointer" fill="#0f766e"
+                key={f.nombre} cursor="pointer" fill={PALETA.marron}
                 fillOpacity={dep ? (dep === f.nombre ? 1 : 0.3) : i === 0 ? 1 : 0.62}
               />
             ))}
@@ -144,9 +144,9 @@ export function Grafico6() {
             tickFormatter={(v) => fmt(v, 0)}
             label={{ value: u.eje, position: 'insideBottom', offset: -14, style: { ...EJE, textAnchor: 'middle' } }}
           />
-          <YAxis type="category" dataKey="nombre" tick={{ ...EJE, fill: '#0f2a33' }} tickLine={false} axisLine={false} width={196} interval={0} />
+          <YAxis type="category" dataKey="nombre" tick={EJE_FUERTE} tickLine={false} axisLine={false} width={196} interval={0} />
           <Tooltip
-            cursor={{ fill: 'rgba(15,118,110,0.08)' }}
+            cursor={CURSOR_BARRA}
             content={({ active, payload }) => {
               if (!active || !payload?.length) return null
               const d = payload[0].payload

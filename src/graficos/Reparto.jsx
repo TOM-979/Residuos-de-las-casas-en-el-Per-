@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Cell, Pie, PieChart, ResponsiveContainer } from 'recharts'
 import { useEstado } from '../estado.js'
-import { MATERIALES, REGIONES, cantidad, fmt, pct, unidad } from '../lib/formato.js'
+import { MATERIALES, PALETA, REGIONES, cantidad, fmt, pct, unidad } from '../lib/formato.js'
 import { Tarjeta, Vacio } from './comun.jsx'
 
 function Anillo({ datos, colorDe, centro, subcentro, hover, onHover, onClick, reducido, opacidad }) {
@@ -14,7 +14,7 @@ function Anillo({ datos, colorDe, centro, subcentro, hover, onHover, onClick, re
           <PieChart>
             <Pie
               data={datos} dataKey="valor" nameKey="nombre" innerRadius="62%" outerRadius="96%"
-              startAngle={90} endAngle={-270} paddingAngle={2} stroke="#fff" strokeWidth={2}
+              startAngle={90} endAngle={-270} paddingAngle={2} stroke={PALETA.superficie} strokeWidth={2}
               isAnimationActive={!reducido} animationDuration={600}
               onMouseEnter={(_, i) => onHover(i)} onMouseLeave={() => onHover(null)}
               onClick={onClick ? (_, i) => onClick(datos[i]) : undefined}

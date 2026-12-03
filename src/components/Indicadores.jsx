@@ -32,23 +32,23 @@ export default function Indicadores() {
 
   const tarjetas = [
     {
-      color: '#059669', etiqueta: 'Toneladas generadas', num: k.t / u.div, formato: (v) => fmt(v, u.dec), unidad: u.largo,
+      color: 'var(--verde)', etiqueta: 'Toneladas generadas', num: k.t / u.div, formato: (v) => fmt(v, u.dec), unidad: u.largo,
       nota: cambio === null ? 'Primer año de la serie' : `${signo(cambio)} frente a ${anio - 1}`,
     },
-    { color: '#2563eb', etiqueta: 'Población urbana', num: k.p, formato: (v) => fmt(Math.round(v)), unidad: 'habitantes', nota: 'Población que genera esta basura' },
-    { color: '#d97706', etiqueta: 'Por habitante al día', num: k.kg, formato: (v) => fmt(v, 2), unidad: 'kilogramos', nota: 'Toneladas entre población y días' },
+    { color: 'var(--rojo)', etiqueta: 'Población urbana', num: k.p, formato: (v) => fmt(Math.round(v)), unidad: 'habitantes', nota: 'Población que genera esta basura' },
+    { color: 'var(--marron)', etiqueta: 'Por habitante al día', num: k.kg, formato: (v) => fmt(v, 2), unidad: 'kilogramos', nota: 'Toneladas entre población y días' },
     {
-      color: '#7c3aed', etiqueta: 'Toneladas clasificables', num: hayComp ? k.clasif / unidad(k.clasif).div : null, formato: (v) => fmt(v, unidad(k.clasif).dec),
+      color: 'var(--negro)', etiqueta: 'Toneladas clasificables', num: hayComp ? k.clasif / unidad(k.clasif).div : null, formato: (v) => fmt(v, unidad(k.clasif).dec),
       unidad: hayComp ? unidad(k.clasif).largo : '', nota: 'Orgánico, plástico, cartón y vidrio',
     },
     {
-      color: '#e11d48', etiqueta: 'Parte clasificable', num: hayComp ? (k.clasif / k.total) * 100 : null, formato: (v) => pct(v), unidad: '',
+      color: 'var(--verde)', etiqueta: 'Parte clasificable', num: hayComp ? (k.clasif / k.total) * 100 : null, formato: (v) => pct(v), unidad: '',
       nota: hayComp ? 'Del total de residuos' : `La composición existe desde ${datos.aniosComp[0]}`,
     },
   ]
 
   return (
-    <section className="indicadores" aria-labelledby="ind-t">
+    <section className="indicadores" aria-labelledby="ind-t" style={{ '--acento': 'var(--negro)' }}>
       <div className="indicadores__interior">
         <h2 id="ind-t" className="indicadores__titulo">
           Resumen de {describirFiltro({ anio, region, dep })}
